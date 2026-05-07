@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Bank Management System</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="#" class="logo">Book Bank</a>
+      <button class="menu-toggle" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#catalog">Catalog</a></li>
+        <li><a href="#request">Request</a></li>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <button class="dark-mode-toggle" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>Book Bank Management System</h1>
+      <p>A digital platform to manage book borrowing, donations, and catalog browsing. Discover a world of knowledge and imagination with our extensive collection.</p>
+      <div class="hero-btns">
+        <a href="#catalog" class="btn btn-primary">Browse Books</a>
+        <a href="#request" class="btn btn-secondary">Request a Book</a>
+        <a href="#donate" class="btn btn-accent">Donate a Book</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book Catalog Section -->
+  <section id="catalog" class="section catalog">
+    <div class="container">
+      <div class="section-title">
+        <h2>Book Catalog</h2>
+        <p>Browse our extensive collection of books spanning various genres and authors.</p>
+      </div>
+
+      <div class="catalog-header">
+        <div class="search-filter">
+          <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search by title or author...">
+          </div>
+          <div class="filter-options">
+            <select id="category-filter">
+              <option value="all">All Categories</option>
+              <!-- Will be populated by JavaScript -->
+            </select>
+            <select id="status-filter">
+              <option value="all">All Status</option>
+              <option value="Available">Available</option>
+              <option value="Not Available">Not Available</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-grid">
+        <!-- Books will be populated dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section id="categories" class="section categories">
+    <div class="container">
+      <div class="section-title">
+        <h2>Book Categories</h2>
+        <p>Explore our diverse range of book categories to find your next great read.</p>
+      </div>
+
+      <div class="category-navigation">
+        <button class="scroll-left"><i class="fas fa-chevron-left"></i></button>
+        <div class="category-slider">
+          <!-- Categories will be populated dynamically via JavaScript -->
+        </div>
+        <button class="scroll-right"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Request Book Section -->
+  <section id="request" class="section form-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Request a Book</h2>
+        <p>Can't find the book you're looking for? Fill in the form below to request it.</p>
+      </div>
+
+      <div class="form-container">
+        <form id="request-form">
+          <div class="form-group">
+            <label for="request-name">Your Name</label>
+            <input type="text" id="request-name" placeholder="Enter your name" required>
+          </div>
+          <div class="form-group">
+            <label for="request-book">Book Title</label>
+            <input type="text" id="request-book" placeholder="Enter the book title" required>
+          </div>
+          <div class="form-group">
+            <label for="request-date">Request Date</label>
+            <input type="date" id="request-date" required>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary">Submit Request</button>
+          </div>
+          <div id="request-message" class="form-message"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Donate Book Section -->
+  <section id="donate" class="section form-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Donate a Book</h2>
+        <p>Help grow our collection by donating your books to the Book Bank.</p>
+      </div>
+
+      <div class="form-container">
+        <form id="donation-form">
+          <div class="form-group">
+            <label for="donation-name">Your Name</label>
+            <input type="text" id="donation-name" placeholder="Enter your name" required>
+          </div>
+          <div class="form-group">
+            <label for="donation-book">Book Title</label>
+            <input type="text" id="donation-book" placeholder="Enter the book title" required>
+          </div>
+          <div class="form-group">
+            <label for="donation-author">Author</label>
+            <input type="text" id="donation-author" placeholder="Enter the book author" required>
+          </div>
+          <div class="form-group">
+            <label for="donation-category">Category</label>
+            <select id="donation-category" required>
+              <option value="">Select a category</option>
+              <option value="Fiction">Fiction</option>
+              <option value="Non-Fiction">Non-Fiction</option>
+              <option value="Science Fiction">Science Fiction</option>
+              <option value="Fantasy">Fantasy</option>
+              <option value="Mystery">Mystery</option>
+              <option value="Romance">Romance</option>
+              <option value="Biography">Biography</option>
+              <option value="Self-Help">Self-Help</option>
+            </select>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-accent">Submit Donation</button>
+          </div>
+          <div id="donation-message" class="form-message"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="section testimonials">
+    <div class="container">
+      <div class="section-title">
+        <h2>Literary Quotes</h2>
+        <p>Words of wisdom from literary legends to inspire your reading journey.</p>
+      </div>
+
+      <div class="testimonial-slider">
+        <!-- Testimonials will be populated dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>About Book Bank</h2>
+        <p>Learn more about our mission and the team behind the Book Bank.</p>
+      </div>
+
+      <div class="about-content">
+        <h3>Our Mission</h3>
+        <p>The Book Bank Management System is dedicated to promoting literacy and love for reading by providing free access to books for everyone. We aim to create a sustainable ecosystem of book sharing, where readers can borrow, donate, and exchange books easily.</p>
+
+        <h3>Our Vision</h3>
+        <p>We envision a world where every person has access to quality books regardless of their economic status. By establishing a centralized book management system, we hope to bridge the gap between those who have books to spare and those who need them.</p>
+
+       
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section form-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Have questions or feedback? Get in touch with our team.</p>
+      </div>
+
+      <div class="form-container">
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="contact-name">Your Name</label>
+            <input type="text" id="contact-name" placeholder="Enter your name" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email</label>
+            <input type="email" id="contact-email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" placeholder="Type your message here..." required></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-secondary">Send Message</button>
+          </div>
+          <div id="contact-message" class="form-message"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Book Bank</h3>
+          <p>A digital platform for book management, designed to promote literacy and love for reading.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#catalog">Catalog</a></li>
+            <li><a href="#request">Request</a></li>
+            <li><a href="#donate">Donate</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p><i class="fas fa-map-marker-alt"></i> 123 Book Street, Reading City</p>
+          <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+          <p><i class="fas fa-envelope"></i> info@bookbank.org</p>
+        </div>
+        <div class="footer-section">
+          <h3>Follow Us</h3>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Book Bank Management System. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="src/js/main.js"></script>
+</body>
+
+</html>
